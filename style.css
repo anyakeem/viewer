@@ -67,8 +67,8 @@ h2{display:table;background:var(--red);border-radius:12px;color:white;font-size:
 .pixels{inset:0}
 .pixels i{aspect-ratio:1;border-radius:7%}
 .orbit i{box-shadow:inset 0 5px 18px #ffffff42}
-.arc img:first-of-type{left:50.97%;top:0;width:29.85%}
-.arc img:last-child{left:19.3%;top:27%;width:57.83%}
+.arc img:first-of-type{left:52.361111%;top:4.722222%;width:29.861111%}
+.arc img:last-child{left:18.541667%;top:27.5%;width:59.930556%}
 .how .big{letter-spacing:-.04em;margin:40px 0 28px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1875%}
 article{container-type:inline-size}
