@@ -24,6 +24,7 @@ form.addEventListener('submit', async event => {
     } else if (response.status === 429) {
       statusText.textContent = 'Слишком много попыток. Попробуй через минуту.';
     } else if (response.ok && (await response.json()).ok === true) {
+      if (typeof window.ym === 'function') window.ym(115149117, 'reachGoal', 'viewer_signup_success');
       statusText.textContent = '';
       success.querySelector('strong').textContent = email;
       form.previousElementSibling.hidden = true;
