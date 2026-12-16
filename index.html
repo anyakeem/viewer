@@ -7,7 +7,7 @@
 <meta name="description" content="Разбирай визуальные приёмы в проектах, сравнивай свои наблюдения с авторским замыслом и собирай личную библиотеку. Запишись на ранний доступ к Viewer.">
 <link rel="icon" href="assets/imgGroup.svg">
 <link rel="stylesheet" href="style.css">
-
+<script src="app.js" defer></script>
 </head>
 <body id="top">
 <header class="wrap"><a href="#top" class="logo" aria-label="Viewer — наверх"><img alt="" src="assets/imgGroup.svg"><img alt="" src="assets/img.svg"></a><nav><a href="#about">О сервисе</a><a href="#join" class="cta">Ранний доступ</a></nav></header>
@@ -158,10 +158,18 @@
 <i style="left:84.141%;top:93.636%;width:1.25%;background:#ff4354;opacity:0.75"></i>
 <i style="left:87.656%;top:90%;width:0.469%;background:#ff4354;opacity:0.54"></i></span>
 <div><h2>Получить приглашение<br>в Viewer</h2><p>Оставь почту. Когда откроется ранний доступ, мы пришлём приглашение на этот адрес.</p></div>
-<div style="background:white;border-radius:24px;padding:14px;min-width:0">
-<script src="https://forms.yandex.ru/_static/embed.js"></script>
-<iframe title="Viewer — запись на ранний доступ" src="https://forms.yandex.ru/u/6b21938f974ab274ee734aeb?iframe=1" name="ya-form-6b21938f974ab274ee734aeb" width="100%" height="300" style="border:0;display:block"></iframe>
-<small style="display:block;padding:10px;line-height:1.4">Заявки сохраняются в Яндекс Формах. Почту используем для приглашения в Viewer. <a style="text-decoration:underline" href="https://forms.yandex.ru/u/6b21938f974ab274ee734aeb" target="_blank" rel="noopener">Открыть форму отдельно</a></small>
+<form method="post" action="https://functions.yandexcloud.net/d4ediq7lipnqmdr93cfj">
+<label for="email">Электронная почта</label>
+<input id="email" name="email" autocomplete="email" type="email" placeholder="name@example.com" required maxlength="254">
+<button class="cta">Записаться на ранний доступ</button>
+<details class="privacy"><summary>Обработка персональных данных</summary><p>При отправке заявки твой email и дата записи поступят через Яндекс Облако в закрытый чат команды Viewer с Telegram-ботом. Почту используем для приглашения в Viewer.</p></details>
+<noscript><a href="https://forms.yandex.ru/u/6b21938f974ab274ee734aeb">Записаться через Яндекс Формы</a></noscript><p role="status" aria-live="polite"></p>
+<a class="fallback" hidden href="https://forms.yandex.ru/u/6b21938f974ab274ee734aeb" target="_blank" rel="noopener">Записаться через Яндекс Формы ↗</a>
+</form>
+<div class="success" hidden>
+  <img src="assets/imgViewer.svg" width="72" height="72" alt="">
+  <h2 tabindex="-1" aria-describedby="next">Ты в списке! <em>Теперь ход за нами.</em></h2>
+  <p id="next">Как только откроем Viewer, пришлём приглашение на <strong></strong></p>
 </div>
 </section>
 </main>

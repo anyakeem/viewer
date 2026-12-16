@@ -205,3 +205,7 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
     65%{transform:translateY(-5px) rotate(3deg)}
   }
 }
+.join .fallback:not([hidden]){display:inline-block;margin-top:12px;text-decoration:underline;color:#95112d;font-size:15px}
+.join input:focus-visible{outline:2px solid #b61130;outline-offset:2px}
+.join button:disabled{opacity:.75;cursor:progress}
+.join form .cta{background:linear-gradient(105deg,#ce0021,#ad3456)}
