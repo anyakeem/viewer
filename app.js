@@ -44,7 +44,7 @@ form.addEventListener('submit', async event => {
   }
 });
 
-/* Align the gap to the content inside each section, including overlaid captions. */
+/* Align the gap to the content inside each section, including project captions. */
 {
   const main = document.querySelector('main');
   const sections = [...main.querySelectorAll(':scope > section'), main.nextElementSibling];
@@ -67,6 +67,8 @@ form.addEventListener('submit', async event => {
     };
   });
 
+  const compactLayout = window.matchMedia("(max-width: 920px)");
+
   function alignSectionGaps() {
     const bounds = content.map(({section, start, end}) => {
       const box = section.getBoundingClientRect();
@@ -81,7 +83,7 @@ form.addEventListener('submit', async event => {
     const defaultGap = parseFloat(getComputedStyle(main).rowGap);
     for (let index = 1; index < content.length; index += 1) {
       const section = content[index].section;
-      const gap = Number(section.dataset.contentGap ?? defaultGap);
+      const gap = compactLayout.matches ? defaultGap : Number(section.dataset.contentGap ?? defaultGap);
       const inset = bounds[index - 1].bottomInset + bounds[index].topInset;
       section.style.setProperty('--content-gap-adjustment', `${gap - defaultGap - inset}px`);
     }

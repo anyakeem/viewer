@@ -144,7 +144,6 @@ h2{font-size:24px;padding:10px 16px;line-height:32px}
 .cards{grid-template-columns:minmax(0,1fr);gap:46px}
 article p{max-width:none}
 .about .big{max-width:80%;margin-bottom:0}
-.arc{opacity:.68}
 .mission{width:63%;margin-top:40px}
 .method{margin-block:90px}
 .art{position:relative;width:100%;height:230px;left:auto;top:auto}
@@ -177,7 +176,8 @@ h2{font-size:20px;line-height:26px;padding:8px 13px;border-radius:8px}
 .about{padding-bottom:85px}
 .about .big{font-size:min(7.5vw,40px);max-width:100%;margin:24px 0 0;text-wrap:balance}
 h1 em{text-wrap:balance}
-.arc{width:100%;left:0;top:-18px;opacity:.34}
+.arc{width:100%;left:0;top:-18px}
+.arc img{opacity:.34}
 .mission{width:100%;font-size:18px;margin-top:28px}
 .mission p+p{margin-top:18px}
 .big,.how .big{margin:24px 0 28px}
@@ -288,54 +288,42 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
   border-radius: 10px;
 }
 .project-feed-card figcaption {
-  position: absolute;
-  left: var(--label-left);
-  top: var(--label-top);
-  display: flex;
-  align-items: center;
-  min-height: 32px;
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
   padding: 4px 10px;
   border-radius: 7px;
   background: white;
   box-shadow: 0 1px 3.9px #6629291c;
   color: var(--ink);
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: break-word;
   font: 400 14px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .project-feed-branding {
   left: 10.571%;
   top: 22.333%;
   width: 22.908%;
-  --label-left: -46.15%;
-  --label-top: 4.11%;
 }
 .project-feed-interfaces {
   left: 46.863%;
   top: 9.000%;
   width: min(8.56vw, 123.26px);
-  --label-left: -66.56%;
-  --label-top: -8.08%;
 }
 .project-feed-photography {
   left: 70.526%;
   top: 18.567%;
   width: 17.779%;
-  --label-left: 10.70%;
-  --label-top: -10.77%;
 }
 .project-feed-fashion {
   left: 36.463%;
   top: 58.555%;
   width: 19.446%;
-  --label-left: 40.23%;
-  --label-top: -8.48%;
 }
 .project-feed-modeling {
   left: 64.429%;
   top: 60.333%;
   width: 18.335%;
-  --label-left: 74.90%;
-  --label-top: 3.04%;
 }
 @media (max-width: 920px) {
   .project-feed-layout { grid-template-columns: 1fr; }
@@ -355,28 +343,11 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
     padding-bottom: 28px;
   }
   .project-feed-card { position: static; width: auto; }
-  .project-feed-card img { width: auto; max-width: 100%; height: auto; max-height: 190px; }
-  .project-feed-card figcaption {
-    position: static;
-    width: fit-content;
-    margin-top: 6px;
-    white-space: normal;
-  }
+  .project-feed-card img { width: 100%; height: auto; }
 }
 
 @media (min-width: 601px) and (max-width: 920px) {
   .project-feed-interfaces { width: 17.608%; }
-}
-@media (max-width: 600px) {
-  .project-feed-interfaces { position: relative; left: auto; top: auto; }
-  .project-feed-interfaces img { margin-left: auto; }
-  .project-feed-interfaces figcaption {
-    position: absolute;
-    left: 0;
-    top: -12px;
-    max-width: 100%;
-    margin: 0;
-  }
 }
 
 /* Shared spacing between landing page sections. */
@@ -392,3 +363,16 @@ main + footer { margin-block-start: calc(var(--section-gap, 190px) + var(--conte
 main > .hero,
 main > .about { padding-block-end: 0; }
 main > .faq .answers { margin-block-end: 0; }
+
+@media (max-width: 920px) {
+  main { --section-gap: 64px; }
+  .project-feed-layout { min-height: 0; }
+}
+@media (max-width: 650px) {
+  main { --section-gap: 52px; }
+  .hero { padding-block-start: 52px; }
+  .cards { gap: 30px; }
+  .project-feed-copy { padding-top: 0; }
+  .project-feed-gallery { gap: 16px 14px; padding-bottom: 0; }
+  .method .art { margin-bottom: 4px; }
+}
