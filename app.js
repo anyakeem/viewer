@@ -67,7 +67,7 @@ form.addEventListener('submit', async event => {
     };
   });
 
-  const compactLayout = window.matchMedia("(max-width: 920px)");
+  const compactLayout = window.matchMedia("(max-width: 1023px), (max-width: 1180px) and (pointer: coarse)");
 
   function alignSectionGaps() {
     const bounds = content.map(({section, start, end}) => {

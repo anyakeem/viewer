@@ -364,12 +364,14 @@ main > .hero,
 main > .about { padding-block-end: 0; }
 main > .faq .answers { margin-block-end: 0; }
 
+@media (max-width: 1023px), (max-width: 1180px) and (pointer: coarse) {
+  main { --section-gap: 124px; }
+}
 @media (max-width: 920px) {
-  main { --section-gap: 64px; }
   .project-feed-layout { min-height: 0; }
 }
 @media (max-width: 650px) {
-  main { --section-gap: 76px; }
+  main { --section-gap: 104px; }
   .hero { padding-block-start: 52px; }
   .about {
     display: grid;
