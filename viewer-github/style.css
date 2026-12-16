@@ -292,7 +292,7 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
 .project-feed-interfaces {
   left: 46.863%;
   top: 9.000%;
-  width: 17.608%;
+  width: min(8.56vw, 123.26px);
   --label-left: -66.56%;
   --label-top: -8.08%;
 }
@@ -341,5 +341,20 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
     width: fit-content;
     margin-top: 6px;
     white-space: normal;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 920px) {
+  .project-feed-interfaces { width: 17.608%; }
+}
+@media (max-width: 600px) {
+  .project-feed-interfaces { position: relative; left: auto; top: auto; }
+  .project-feed-interfaces img { margin-left: auto; }
+  .project-feed-interfaces figcaption {
+    position: absolute;
+    left: 0;
+    top: -12px;
+    max-width: 100%;
+    margin: 0;
   }
 }
