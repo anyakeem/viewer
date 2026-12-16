@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
 
 *{box-sizing:border-box}
 :root{--ink:#431817;--red:#ee455c;--rule:1px solid #e4caca;scroll-padding-top:32px}
@@ -234,7 +234,7 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
   justify-items: start;
   gap: 24px;
   padding-block: 48px;
-  font: 400 clamp(18px, 1.667vw, 24px)/1.3 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: 400 clamp(18px, 1.667vw, 24px)/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .project-feed-copy .project-feed-badge {
   display: inline-block;
@@ -246,7 +246,8 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
   margin-bottom: 8px;
 }
 .project-feed-copy h2 {
-  display: block;
+  display: grid;
+  gap: 4px;
   background: transparent;
   color: inherit;
   padding: 0;
