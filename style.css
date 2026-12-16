@@ -394,3 +394,38 @@ main > .faq .answers { margin-block-end: 0; }
   .project-feed-gallery { gap: 16px 14px; padding-bottom: 0; }
   .method .art { margin-bottom: 4px; }
 }
+
+/* Restore the Figma caption positions in the desktop collage. */
+@media (min-width: 1024px) {
+  .project-feed-card figcaption {
+    position: absolute;
+    left: var(--label-left);
+    top: var(--label-top);
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    max-width: none;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+  .project-feed-branding {
+    --label-left: -46.15%;
+    --label-top: 4.11%;
+  }
+  .project-feed-interfaces {
+    --label-left: -66.56%;
+    --label-top: -8.08%;
+  }
+  .project-feed-photography {
+    --label-left: 10.70%;
+    --label-top: -10.77%;
+  }
+  .project-feed-fashion {
+    --label-left: 40.23%;
+    --label-top: -8.48%;
+  }
+  .project-feed-modeling {
+    --label-left: 74.90%;
+    --label-top: 3.04%;
+  }
+}
