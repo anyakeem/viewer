@@ -91,8 +91,9 @@ li{position:relative;border-top:var(--rule);padding:20px 0 18px 96px;min-height:
 li:before{content:counter(item,decimal-leading-zero);font-size:44px;line-height:55px;position:absolute;left:0;color:#ff374b}
 li h3{font-size:30px;line-height:38px;margin-bottom:11px}
 .art{top:0;aspect-ratio:1440/810}
-.eye{inset:46.8% auto auto 69.9%;width:26.85%;aspect-ratio:386/215;transform:rotate(4.079deg)}
-.eye i{border-radius:0}
+.eye{display:grid;grid-template:repeat(9,1fr)/repeat(16,1fr);inset:46.8% auto auto 69.9%;width:26.85%;aspect-ratio:16/9;transform:rotate(4.079deg)}
+.spark{bottom:auto;aspect-ratio:1440/810}
+.eye i{position:relative;aspect-ratio:auto;border-radius:0;background:var(--tile);box-shadow:0 0 0 .24px var(--tile)}
 .faq{display:flex;justify-content:space-between;align-items:start;min-height:598px}
 .trail{inset:0 auto auto -6.25%;aspect-ratio:1440/590}
 .answers{width:67.1875%;margin-top:46px;border-bottom:var(--rule)}
@@ -147,7 +148,6 @@ ol{width:100%;margin:0}
 .answers summary{font-size:21px}
 .join>div,.join form{width:100%}
 .join>div p{margin:18px 0 32px}
-.bits i{display:none}
 footer nav{gap:20px}
 footer{font-size:16px}
 }
@@ -191,21 +191,37 @@ footer{flex-wrap:wrap;padding:16px 0 30px}
 footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14px}
 }
 @media(max-width:365px){header nav{gap:6px;font-size:13px}.logo{width:68px}}
-.join .success{width:100%;text-align:center;padding:24px 0}
-.success img{transform:rotate(-8deg);filter:drop-shadow(0 6px 12px #cd204029)}
-.success h2{margin:12px auto 0;outline:none}
+.join .success{width:100%;text-align:center;padding:0}
+.success h2{margin:0 auto;outline:none}
 .success em{color:#b61130}
 .join .success p{margin:18px auto 0;max-width:640px;line-height:1.4}
 .success strong{display:block;overflow-wrap:anywhere;font-weight:500;color:#95112d}
 @media(max-width:920px){.success em{display:block}}
 @media(prefers-reduced-motion:no-preference){
-  .success img{animation:arrival .55s ease-out}
+  .success{animation:arrival .4s ease-out}
   @keyframes arrival{
-    from{opacity:0;transform:translateY(12px) rotate(-22deg)}
-    65%{transform:translateY(-5px) rotate(3deg)}
+    from{opacity:0;transform:translateY(8px)}
   }
 }
 .join .fallback:not([hidden]){display:inline-block;margin-top:12px;text-decoration:underline;color:#95112d;font-size:15px}
 .join input:focus-visible{outline:2px solid #b61130;outline-offset:2px}
 .join button:disabled{opacity:.75;cursor:progress}
 .join form .cta{background:linear-gradient(105deg,#ce0021,#ad3456)}
+
+
+@media(min-width:1200px){
+  .hero{min-height:739px;padding-bottom:0}
+  .about{min-height:860px}
+  .how{min-height:956px}
+  .method{margin-top:0;min-height:990px}
+  .faq{min-height:590px}
+  .join{min-height:398px;align-items:flex-start;padding:63px min(4.375vw,63px) 63px;margin:8px auto 99px;gap:4%}
+  .join>div:not(.success){width:49%}
+  .join form{flex-shrink:0;width:47.31%;padding:25.48px}
+  .join>div p{line-height:30px}
+  .join label{display:block;font-size:24px;line-height:30px}
+  .join input{margin:14.56px 0 21.84px;padding:18.2px 14.56px;font-size:20px;line-height:25px;border-color:#dec2c8;border-radius:7.28px}
+  .join form .cta{font-size:20px;line-height:25px;padding:12.74px 18.2px;border-radius:8.19px}
+  .join .privacy{font-size:14.56px;margin-top:14.56px}
+  .join .success{align-self:center}
+}
