@@ -84,11 +84,11 @@ article p{max-width:355px;line-height:1.5}
 .demo b:first-of-type,.context .paper:nth-child(2){background:#fbe7eb}
 .observe .paper{width:81%;left:9.5%;top:11%;transform:rotate(-4deg);display:grid;gap:3.2cqw;font-size:3.4cqw}
 .observe .paper>strong,.compare .paper:first-child strong{font-size:4.7cqw;margin:0}
-.observe .paper>b{justify-self:start;color:#fff;background:#65000a;border:0;border-radius:8cqw}
+.observe .paper>b{justify-self:start;color:#fff;background:#65000a;border:0;border-radius:3cqw}
 .note{min-height:26cqw}
 .context .paper{width:77%;left:7%;top:13%;transform:rotate(-6deg);font-size:3.6cqw}
 .context .paper:nth-child(2){left:14%;top:45%;transform:rotate(5deg)}
-.context>b{left:18%;top:79%;font-size:3.8cqw;padding:3cqw;border-radius:10cqw;background:#fff!important;transform:rotate(2deg)}
+.context>b{left:18%;top:79%;font-size:3.8cqw;padding:3cqw;border-radius:3cqw;background:#fff!important;transform:rotate(2deg)}
 .compare .paper:first-child{width:83%;left:8.5%;top:6%}
 .compare b{margin-top:2.6cqw;padding:2.55cqw 2.15cqw}
 .compare b:first-of-type{border-color:#ce3349}
