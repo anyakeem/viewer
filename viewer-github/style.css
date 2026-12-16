@@ -361,13 +361,14 @@ footer nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:14
 
 /* Shared spacing between landing page sections. */
 main {
-  --section-gap: 160px;
+  --section-gap: 180px;
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
-  margin-block-end: var(--section-gap);
 }
 main > section[class] { margin-block: 0; }
+main > section[class] + section { margin-block-start: var(--content-gap-adjustment, 0px); }
+main + footer { margin-block-start: calc(180px + var(--content-gap-adjustment, 0px)); }
 main > .hero,
 main > .about { padding-block-end: 0; }
 main > .faq .answers { margin-block-end: 0; }

@@ -43,3 +43,61 @@ form.addEventListener('submit', async event => {
     submit.disabled = false;
   }
 });
+
+/* Align the gap to the content inside each section, including overlaid captions. */
+{
+  const main = document.querySelector('main');
+  const sections = [...main.querySelectorAll(':scope > section'), main.nextElementSibling];
+  const contentSelectors = [
+    ['h1', '.invite'],
+    ['h2', '.mission'],
+    ['.project-feed-badge', '.project-feed-copy > p, .project-feed-card img, .project-feed-card figcaption'],
+    ['h2', '.cards article p'],
+    ['h2', 'ol, .art .eye i'],
+    ['h2', '.answers'],
+    [null, null],
+    [null, null],
+  ];
+  const content = sections.map((section, index) => {
+    const [start, end] = contentSelectors[index];
+    return {
+      section,
+      start: start ? section.querySelector(start) : section,
+      end: end ? [...section.querySelectorAll(end)] : [section],
+    };
+  });
+
+  function alignSectionGaps() {
+    const bounds = content.map(({section, start, end}) => {
+      const box = section.getBoundingClientRect();
+      const lastBottom = Math.max(...end.filter(element => element.getClientRects().length)
+        .map(element => element.getBoundingClientRect().bottom));
+      return {
+        topInset: start.getBoundingClientRect().top - box.top,
+        bottomInset: box.bottom - (Number.isFinite(lastBottom) ? lastBottom : box.bottom),
+      };
+    });
+
+    for (let index = 1; index < content.length; index += 1) {
+      const inset = bounds[index - 1].bottomInset + bounds[index].topInset;
+      content[index].section.style.setProperty('--content-gap-adjustment', `${-inset}px`);
+    }
+  }
+
+  let pendingFrame = 0;
+  function scheduleGapAlignment() {
+    if (pendingFrame) return;
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = 0;
+      alignSectionGaps();
+    });
+  }
+
+  alignSectionGaps();
+  const observer = new ResizeObserver(scheduleGapAlignment);
+  for (const {section, start, end} of content) {
+    for (const element of new Set([section, start, ...end])) observer.observe(element);
+  }
+  window.addEventListener('resize', scheduleGapAlignment);
+  document.fonts.ready.then(scheduleGapAlignment);
+}
