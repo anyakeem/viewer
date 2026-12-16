@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 :root{--ink:#431817;--red:#ee455c;--rule:1px solid #e4caca;scroll-padding-top:32px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{-webkit-font-smoothing:antialiased;margin:0;color:var(--ink);background:#f9f5f4;font:20px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
+body{-webkit-font-smoothing:antialiased;margin:0;color:var(--ink);background:#fbf8f7;font:20px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
 h1,h2,h3,p,ol{margin:0;font-weight:400}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
