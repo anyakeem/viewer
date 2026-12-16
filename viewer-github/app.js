@@ -50,7 +50,7 @@ form.addEventListener('submit', async event => {
   const sections = [...main.querySelectorAll(':scope > section'), main.nextElementSibling];
   const contentSelectors = [
     ['h1', '.invite'],
-    ['h2', '.mission'],
+    ['h2', '.mission, .arc img, .arc .pixels i'],
     ['.project-feed-badge', '.project-feed-copy > p, .project-feed-card img, .project-feed-card figcaption'],
     ['h2', '.cards article p'],
     ['h2', 'ol, .art .eye i'],
@@ -78,9 +78,12 @@ form.addEventListener('submit', async event => {
       };
     });
 
+    const defaultGap = parseFloat(getComputedStyle(main).rowGap);
     for (let index = 1; index < content.length; index += 1) {
+      const section = content[index].section;
+      const gap = Number(section.dataset.contentGap ?? defaultGap);
       const inset = bounds[index - 1].bottomInset + bounds[index].topInset;
-      content[index].section.style.setProperty('--content-gap-adjustment', `${-inset}px`);
+      section.style.setProperty('--content-gap-adjustment', `${gap - defaultGap - inset}px`);
     }
   }
 
