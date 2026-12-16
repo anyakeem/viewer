@@ -367,7 +367,7 @@ main {
   gap: var(--section-gap);
   margin-block-end: var(--section-gap);
 }
-main > section { margin-block: 0; }
+main > section[class] { margin-block: 0; }
 main > .hero,
 main > .about { padding-block-end: 0; }
 main > .faq .answers { margin-block-end: 0; }
