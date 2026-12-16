@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
+
 *{box-sizing:border-box}
 :root{--ink:#431817;--red:#ee455c;--rule:1px solid #e4caca;scroll-padding-top:32px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -46,6 +48,15 @@ h1{font-size:clamp(42px,4.167vw,60px);line-height:1.25}
 .invite:hover{box-shadow:0 6px 24px #a300111a}
 .invite small{display:block;color:#785b59;margin-top:4px;font:17px/1.25 Arial,sans-serif}
 h2{display:table;background:var(--red);border-radius:12px;color:white;font-size:32px;line-height:40px;padding:16px 21px}
+.about > h2,
+.how > h2,
+.method > h2,
+.faq > h2 {
+  font: 400 24px/32px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+
 .big{font-size:clamp(40px,4.03vw,58px);line-height:1.27;margin-top:47px}
 .about{isolation:isolate;min-height:min(57.64vw,830px)}
 .arc{z-index:-1}
